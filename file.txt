@@ -41,12 +41,16 @@
    * **Labeled Row-Lock:** Before merging into the template, write out each active row with its exact token labels first, then fill the padded boxes right beneath:
      `<Grid>-R<row> ([token1]|[token2]|...) -> [box1] | [box2] | ...`
    * Print gate: `Check: H/M max=[max] ([4|6]-char) | Active: H=[n], M=[n], A=[n], C=[n] | Wipe: H=[4-n], M=[12-n], A=[6-n], C=[8-n]`
-4. **Step 4 — Mandatory Wipe & Render:**
-   * Replace `<input>` with input time(s)/seed(s) and copy verified Row-Lock strings into the template.
+4. **Step 4 — Line-Anchored Wipe & Render:**
+   * Replace `<input>` on line `07|` with input time(s)/seed(s) and map Row-Locks directly to template lines: `C-R1`→`05|`, `C-R2`→`06|`, `M-R1..R4`→`09|`..`12|` (left), `H-R1..R2`→`09|`..`10|` (right), `A-R1..R2`→`13|`..`14|` (right).
    * **Wipe Gate:** Convert **every** unused `[C_ ]` → `[   ]` (3 spaces) and `[H_  ]`/`[M__ ]`/`[A_  ]` → `[    ]` (4 spaces). Zero raw labels (`M05`, `H1`, `A1`, `C1`) may remain.
    * **Widths:** `C1–C8` = 3-char (`[ X ]`). `A1–A6` = 4-char (`[ ↑  ]`, `[ ←→ ]`, `[ ←↑→]`, `[←↑↓→]`). `M` & `H` = 4-char default (`[ ↖  ]`, `[ ↖↘ ]`, `[ ↖↑↗]`, `[↖↑↗↘]`); if **any** `M`/`H` box has 5–6 arrows, expand **all** `M`/`H` boxes to 6-char (`[↖↑↗↙↓ ]`, `[↖↑↗↙↓↘]`) and shift `HOUR QUADRANT` & `ARROW GRID` **+6 spaces right**.
-   * Output **one** `text` block with `01|`–`14|` stripped and exact `|` alignment preserved.
+   * **Final Output:** Output **one** `text` block keeping the `01|`–`14|` prefixes intact and preserving exact horizontal spacing and `|` alignment.
 
+## 4. Template
+*(Keep `01|`–`14|` prefixes and exact spacing)*
+
+```text
 01|You are here and that enough
 02|
 03|                       CODGRID
@@ -65,7 +69,6 @@
 
 ## 5. Trigger
 * **MODE:** FULL | **INPUT TIME:** now
-
 
 
 
